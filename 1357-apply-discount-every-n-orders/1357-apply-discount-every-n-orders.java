@@ -3,7 +3,6 @@ class Cashier {
     int discount;
     HashMap<Integer, Integer> map = new HashMap<>();
     int customerNumber;
-    double mod = 0.00001;
 
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.customerNumber = 0;
