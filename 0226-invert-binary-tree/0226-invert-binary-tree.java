@@ -22,12 +22,12 @@ class Solution {
         }
         if (root.right != null) {
             head.left = new TreeNode(root.right.val);
-        }
         helper(root.right, head.left);
+        }
         if (root.left != null) {
             head.right = new TreeNode(root.left.val);
-        }
         helper(root.left, head.right);
+        }
     }
 
     public TreeNode invertTree(TreeNode root) {
