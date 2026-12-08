@@ -30,18 +30,16 @@ class Solution {
         long leftAbsDiff = 0;
         long rightAbsDiff = 0;
         for (int i = n; i >= 1; i--) {
-            leftAbsDiff = Math.round((long)(prefixSum[i - 1]) / (long)(i));
+            leftAbsDiff = prefixSum[i - 1] / i;
             if (i == n) {
                 rightAbsDiff = 0;
             } else {
-                rightAbsDiff = Math.round((long)(prefixSum[n - 1] - prefixSum[i - 1]) / (long)(n - i));
+                rightAbsDiff = (prefixSum[n - 1] - prefixSum[i - 1]) / (n - i);
             }
             long currAvg = Math.abs(leftAbsDiff - rightAbsDiff);
             if (currAvg <= minVal) {
                 minVal = currAvg;
                 res = i - 1;
-                System.out.println("minVal: " + minVal);
-                System.out.println("res: " + res);
             }
         }
         return res;
