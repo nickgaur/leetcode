@@ -23,16 +23,13 @@ class Solution {
             }
             dummy = dummy.next;
         }
-        while(list1 != null){
+        if(list1 != null){
             dummy.next = list1;
-            list1 = list1.next;
-            dummy = dummy.next;
         }
-        while(list2 != null){
+        else{
             dummy.next = list2;
-            list2 = list2.next;
-            dummy = dummy.next;
         }
+        
         return head.next;
     }
 
