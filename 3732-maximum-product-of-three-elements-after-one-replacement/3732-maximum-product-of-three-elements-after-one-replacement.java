@@ -7,7 +7,6 @@ class Solution {
             if (nums[i] < 0) {
                 nums[i] *= -1;
             }
-            System.out.println(nums[i]);
             if (nums[i] >= largest) {
                 second = largest;
                 largest = nums[i];
@@ -19,8 +18,6 @@ class Solution {
                 }
             }
         }
-        System.out.println(largest + ":" + second);
-        // Arrays.sort(nums);
         long res = (long) (largest) * (long) (second) * (long) (100000);
         return res;
 
