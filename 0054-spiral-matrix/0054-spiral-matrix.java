@@ -1,37 +1,36 @@
 class Solution {
-    public List<Integer> spiralOrder(int[][] arr) {
-        int m = arr.length; // 3
-        int n = arr[0].length; // 4
-        int top = 0;
-        int right = n - 1; // 3
-        int bottom = m - 1; // 2
-        int left = 0;
-
-        List<Integer> result = new ArrayList<>();
-
-        while (top <= bottom && left <= right) {
-            for (int i = left; i <= right; i++) {
-                result.add(arr[top][i]);
+    public List<Integer> spiralOrder(int[][] matrix) {
+        int m = matrix.length;
+        int n = matrix[0].length;
+        int p = 0;
+        int q = 0;
+        List<Integer> res = new ArrayList<>();
+        while(p < m && q < n){
+            // move right
+            for(int i = p ; i < n; i++){
+                res.add(matrix[p][i]);
             }
-            top++;
-            for (int i = top; i <= bottom; i++) {
-                result.add(arr[i][right]);
+            p++;
+            // move down
+            for(int i = p ; i < m ; i++){
+                res.add(matrix[i][n - 1]);
             }
-            right--;
-            if (top <= bottom) {
-                for (int i = right; i >= left; i--) {
-                    result.add(arr[bottom][i]);
+            n--;
+            if(p < m){
+                // move left
+                for(int i = n-1; i >= q; i--){
+                    res.add(matrix[m-1][i]);
                 }
-                bottom--;
+                m--;
             }
-            if (left <= right) {
-                for (int i = bottom; i >= top; i--) {
-                    result.add(arr[i][left]);
+            if(q < n){
+                // move up
+                for(int i = m - 1; i >= p; i--){
+                    res.add(matrix[i][q]);
                 }
-                left++;
+                q++;
             }
-
         }
-            return result;
+        return res;
     }
 }
