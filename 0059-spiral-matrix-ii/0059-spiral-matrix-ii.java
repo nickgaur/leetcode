@@ -1,34 +1,38 @@
 class Solution {
     public int[][] generateMatrix(int n) {
-        int result[][] = new int[n][n];
-        int num = 1;
-        int top = 0;
-        int right = n - 1;
-        int bottom = n - 1;
-        int left = 0;
+        int mat[][] = new int[n][n];
+        int m = n;
+        int p = 0;
+        int q = 0;
+        int t = 1;
+        while (p < m && q < n) {
+            // move right
+            for (int i = q; i < n; i++) {
+                mat[p][i] = t;
+                t++;
+            }
+            p++;
 
-        while (top <= bottom || left <= right) {
-            for (int i = left; i <= right; i++) {
-                result[top][i] = num;
-                num++;
+            // move down
+            for (int i = p; i < m; i++) {
+                mat[i][n - 1] = t;
+                t++;
             }
-            top++;
-            for(int i = top; i <= bottom; i++){
-                result[i][right] = num;
-                num++;
-            }
-            right--;
-            for(int i = right; i >= left; i--){
-                result[bottom][i] = num;
-                num++;
-            }
-            bottom--;
-            for(int i = bottom; i >= top; i--){
-                result[i][left] = num;
-                num++;
-            }
-            left++;
+            n--;
+
+            // move left
+                for (int i = n-1; i >= q; i--) {
+                    mat[m-1][i] = t;
+                    t++;
+                }
+                m--;
+            // move up
+                for (int i = m - 1; i >= p; i--) {
+                    mat[i][q] = t;
+                    t++;
+                }
+                q++;
         }
-        return result;
+        return mat;
     }
 }
