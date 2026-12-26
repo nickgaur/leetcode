@@ -1,31 +1,26 @@
 class Solution {
-    static void swap(int arr[][], int i, int j) {
-        int temp = arr[i][j];
-        arr[i][j] = arr[j][i];
-        arr[j][i] = temp;
-    }
-
     public void rotate(int[][] matrix) {
-        int row = matrix.length;
-        int col = matrix[0].length;
-        // transpose
-        for (int i = 0; i < row; i++) {
-            for (int j = i; j < col; j++) {
-                swap(matrix, i, j);
+        int n = matrix.length;
+        // transpose of a matrix
+        for (int i = 0; i < n; i++) {
+            for (int j = i; j < n; j++) {
+                int temp = matrix[i][j];
+                matrix[i][j] = matrix[j][i];
+                matrix[j][i] = temp;
             }
         }
 
-        // rotate over y-axis
-        for(int i = 0 ; i < row; i++){
-            int start = 0;
-            int end = col-1;
-            while(start < end){
-                int temp = matrix[i][start];
-                matrix[i][start] = matrix[i][end];
-                matrix[i][end] = temp;
-                start++;
-                end--;
+        // swap the col
+        int i =0;
+        int j = n-1;
+        while(i < j){
+            for(int k = 0;k < n; k++){
+                int temp = matrix[k][i];
+                matrix[k][i] = matrix[k][j];
+                matrix[k][j] = temp;
             }
+            i++;
+            j--;
         }
     }
 }
